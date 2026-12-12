@@ -1,0 +1,5 @@
+{
+  "id": "baseline-v1",
+  "provider": "scripted",
+  "policy": "verify-and-reconcile"
+}

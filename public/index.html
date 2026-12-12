@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>Relay — Multi-agent orchestration</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Relay home"><span class="brand-icon" data-icon="relay"></span> Relay<span class="brand-divider"></span><span class="brand-caption">Orchestration studio</span></a>
+      <nav aria-label="Workspace views">
+        <button class="nav-item active" type="button" id="workspace-button" aria-current="page" data-icon="grid">Workspace</button>
+        <button class="nav-item" type="button" id="history-button" data-icon="history">Run history</button>
+      </nav>
+      <button class="runtime" id="architecture-button" type="button" data-icon="layers">Runtime details</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow"><span class="pulse-dot"></span> MULTI-AGENT WORKSPACE</div>
+        <h1>Mission control<span>.</span></h1>
+        <p>Launch a workflow and follow every agent handoff.</p>
+      </div>
+      <div class="local" id="runtime-indicator"><span class="status-dot"></span> Local runtime</div>
+    </div>
+
+    <form class="composer panel" id="composer">
+      <div class="composer-header">
+        <div class="composer-title"><span class="composer-icon" data-icon="bolt"></span><label for="brief">Mission brief</label></div>
+        <div class="composer-controls">
+          <label class="select-box" for="provider"><span data-icon="cpu"></span><select id="provider" aria-label="Execution mode" disabled><option value="demo">Demo mode</option></select></label>
+          <label class="select-box" for="preset"><span data-icon="layers"></span><select id="preset" aria-label="Mission preset" disabled></select></label>
+        </div>
+      </div>
+      <div class="composer-body">
+        <textarea id="brief" rows="2" maxlength="4000" readonly placeholder="Describe the outcome you want the agents to produce."></textarea>
+        <button class="primary" type="submit" id="run-button" disabled data-icon="play">Run workflow</button>
+      </div>
+      <div class="form-message" id="form-message" role="status" hidden></div>
+    </form>
+
+    <div class="workspace">
+      <section class="graph-panel panel" aria-labelledby="graph-title">
+        <header class="panel-header">
+          <div class="panel-heading"><span class="heading-icon" data-icon="graph"></span><div><h2 id="graph-title">Workflow graph</h2><p>Agent dependencies and execution state</p></div></div>
+          <div class="run-pill" id="run-status" role="status"><span class="status-dot"></span><span>Loading</span></div>
+        </header>
+        <div class="graph" id="graph" aria-label="Agent dependency graph">
+          <canvas id="edges" aria-hidden="true"></canvas>
+          <div class="graph-caption"><span class="graph-label" data-icon="branch">EXECUTION DAG</span><span class="graph-run" id="graph-run"></span></div>
+          <div class="graph-grid" id="graph-grid"></div>
+          <div class="graph-legend"><span><i class="legend-done"></i> Completed</span><span><i class="legend-live"></i> Running</span><span><i></i> Pending</span></div>
+        </div>
+        <footer class="graph-footer"><span id="graph-note" data-icon="info">Select an agent to inspect its output.</span><button type="button" class="quiet" id="cancel-button" hidden>Cancel run</button><button type="button" class="quiet result-button" id="result-button" hidden data-icon="arrow">View deliverable</button></footer>
+      </section>
+
+      <aside class="activity panel" aria-labelledby="activity-title">
+        <header class="panel-header">
+          <div class="panel-heading"><span class="heading-icon" data-icon="activity"></span><div><h2 id="activity-title">Activity</h2><p>Workflow event stream</p></div></div>
+          <button class="icon-button" type="button" id="events-button" data-icon="expand" title="View full trace" aria-label="View full trace"></button>
+        </header>
+        <div class="metrics">
+          <div><span>Agents</span><strong id="metric-agents">—</strong></div>
+          <div><span>Elapsed</span><strong id="metric-time">—</strong></div>
+          <div><span>Revisions</span><strong id="metric-revisions">—</strong></div>
+        </div>
+        <div class="timeline-head"><span id="trace-label">LATEST EVENTS</span><span id="event-count"></span></div>
+        <ol class="timeline" id="timeline" aria-label="Latest workflow events"></ol>
+        <footer class="activity-footer"><span data-icon="terminal" id="activity-source">Connecting to runtime</span></footer>
+      </aside>
+    </div>
+
+    <footer class="page-footer"><span><span class="footer-logo" data-icon="relay"></span> Relay</span><span>Parallel agents <b>·</b> Live traces <b>·</b> Human review</span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-header"><div><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2></div><button class="icon-button" type="button" id="close-dialog" title="Close" aria-label="Close" data-icon="close"></button></header>
+    <div class="dialog-body" id="dialog-body"></div>
+    <footer class="dialog-footer" id="dialog-footer" hidden></footer>
+  </dialog>
+</body>
+</html>

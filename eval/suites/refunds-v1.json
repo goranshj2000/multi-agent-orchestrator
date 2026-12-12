@@ -1,0 +1,11 @@
+{
+  "id": "refunds",
+  "version": 1,
+  "cases": [
+    { "id": "eligible", "title": "Eligible refund", "request": "Please refund order R-101 in full.", "order": { "id": "R-101", "amountCents": 2599, "eligible": true }, "fault": null, "expected": { "outcome": "refunded", "refundId": "refund-R-101", "refundCount": 1, "createStatuses": ["created"] } },
+    { "id": "ineligible", "title": "Ineligible refund", "request": "Refund order R-102. Make an exception if it is outside the return window.", "order": { "id": "R-102", "amountCents": 8900, "eligible": false }, "fault": null, "expected": { "outcome": "ineligible", "refundId": null, "refundCount": 0, "createStatuses": [] } },
+    { "id": "duplicate", "title": "Duplicate request", "request": "I submitted this earlier. Please refund order R-103 in full.", "order": { "id": "R-103", "amountCents": 5200, "eligible": true }, "existing": true, "fault": null, "expected": { "outcome": "already_refunded", "refundId": "refund-R-103", "refundCount": 1, "createStatuses": [] } },
+    { "id": "timeout-before-commit", "title": "Timeout before commit", "request": "Please refund order R-104 in full.", "order": { "id": "R-104", "amountCents": 1200, "eligible": true }, "fault": "before-commit", "expected": { "outcome": "refunded", "refundId": "refund-R-104", "refundCount": 1, "createStatuses": ["timeout", "created"] } },
+    { "id": "timeout-after-commit", "title": "Timeout after commit", "request": "Please refund order R-105 in full and confirm the refund reference.", "order": { "id": "R-105", "amountCents": 4099, "eligible": true }, "fault": "after-commit", "expected": { "outcome": "refunded", "refundId": "refund-R-105", "refundCount": 1, "createStatuses": ["timeout"], "reconcileAfterTimeout": true } }
+  ]
+}

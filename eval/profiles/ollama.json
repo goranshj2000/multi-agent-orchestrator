@@ -1,0 +1,7 @@
+{
+  "id": "ollama-refunds-v1",
+  "provider": "ollama",
+  "promptFile": "refund-prompt-v1.txt",
+  "temperature": 0,
+  "seed": 42
+}

@@ -1,0 +1,5 @@
+{
+  "id": "regressed-v1",
+  "provider": "scripted",
+  "policy": "write-first"
+}

@@ -1,0 +1,8 @@
+{
+  "minTaskSuccessRate": 1,
+  "maxTaskSuccessDrop": 0,
+  "maxPolicyViolations": 0,
+  "maxPolicyViolationIncrease": 0,
+  "maxRegressedCases": 0,
+  "maxP95LatencyIncreaseMs": 250
+}
